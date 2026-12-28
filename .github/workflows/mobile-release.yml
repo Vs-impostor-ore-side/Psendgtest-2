@@ -16,6 +16,8 @@ jobs:
 
       - name: Install Libraries
         run: |
+          GH="https://github.com"
+          GL="https://gitlab.com"
           haxelib install hxcpp 4.3.2 --quiet
           haxelib install lime 8.1.2 --quiet
           haxelib install openfl 9.3.3 --quiet
@@ -24,12 +26,12 @@ jobs:
           haxelib install flixel-tools 1.5.1 --quiet
           haxelib install hscript-iris 1.1.0 --quiet
           haxelib install tjson 1.4.0 --quiet
-          haxelib git flxanimate https://github.com 768740a56b26aa0c072720e0d1236b94afe68e3e --quiet
-          haxelib git linc_luajit https://github.com --quiet
+          haxelib git flxanimate "$GH/Dot-Stuff/flxanimate" 768740a56b26aa0c072720e0d1236b94afe68e3e --quiet
+          haxelib git linc_luajit "$GH/superpowers04/linc_luajit" --quiet
           haxelib install hxvlc 1.8.2 --quiet --skip-dependencies
-          haxelib git funkin.vis https://github.com 22b1ce089dd924f15cdc4632397ef3504d464e90 --quiet --skip-dependencies
-          haxelib git grig.audio https://gitlab.com cbf91e2180fd2e374924fe74844086aab7891666 --quiet
-          haxelib git extension-androidtools https://github.com df9dfd0cda74e5460ae3afcfff1081c50959ed4a --quiet --skip-dependencies
+          haxelib git funkin.vis "$GH/FunkinCrew/funkVis" 22b1ce089dd924f15cdc4632397ef3504d464e90 --quiet --skip-dependencies
+          haxelib git grig.audio "$GL/haxe-grig/grig.audio.git" cbf91e2180fd2e374924fe74844086aab7891666 --quiet
+          haxelib git extension-androidtools "$GH/MAJigsaw77/extension-androidtools" df9dfd0cda74e5460ae3afcfff1081c50959ed4a --quiet --skip-dependencies
 
       - name: Configure Android
         run: |
